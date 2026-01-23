@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SerialLatencyKiller</RootNamespace>
+    <AssemblyName>SerialLatencyKiller</AssemblyName>
+    
+    <!-- Optimize for Release builds (required for accurate benchmarks) -->
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BenchmarkDotNet for performance measurement -->
+    <PackageReference Include="BenchmarkDotNet" Version="0.14.*" />
+    
+    <!-- JSON Serializers -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.*" />
+    
+    <!-- Binary Serializers -->
+    <PackageReference Include="MessagePack" Version="2.*" />
+    <PackageReference Include="protobuf-net" Version="3.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Copy orders.json to output directory for benchmarks -->
+    <None Include="orders.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

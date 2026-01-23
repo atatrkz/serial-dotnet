@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>SerialLatencyKiller.SerializationBenchmarks-20260122-130657</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26200.7623)
+AMD Ryzen 5 5600H with Radeon Graphics, 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.102
+  [Host] : .NET 10.0.2 (10.0.225.61305), X64 RyuJIT AVX2
+</code></pre>
+<pre><code>Toolchain=InProcessEmitToolchain  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                  </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>&#39;System.Text.Json Serialize&#39;</td><td>1,171.7 &mu;s</td><td>7.47 &mu;s</td><td>6.62 &mu;s</td><td>179.6875</td><td>179.6875</td><td>179.6875</td><td>987.75 KB</td>
+</tr><tr><td>&#39;System.Text.Json Deserialize&#39;</td><td>1,817.0 &mu;s</td><td>11.33 &mu;s</td><td>8.85 &mu;s</td><td>87.8906</td><td>39.0625</td><td>-</td><td>727.04 KB</td>
+</tr><tr><td>&#39;Newtonsoft.Json Serialize&#39;</td><td>2,227.6 &mu;s</td><td>36.35 &mu;s</td><td>34.00 &mu;s</td><td>390.6250</td><td>320.3125</td><td>187.5000</td><td>2676.08 KB</td>
+</tr><tr><td>&#39;Newtonsoft.Json Deserialize&#39;</td><td>4,570.7 &mu;s</td><td>89.99 &mu;s</td><td>134.69 &mu;s</td><td>265.6250</td><td>101.5625</td><td>-</td><td>2203.64 KB</td>
+</tr><tr><td>&#39;MessagePack Serialize&#39;</td><td>446.9 &mu;s</td><td>8.72 &mu;s</td><td>11.03 &mu;s</td><td>47.3633</td><td>47.3633</td><td>47.3633</td><td>163.54 KB</td>
+</tr><tr><td>&#39;MessagePack Deserialize&#39;</td><td>663.6 &mu;s</td><td>12.68 &mu;s</td><td>15.09 &mu;s</td><td>85.9375</td><td>34.1797</td><td>-</td><td>704.2 KB</td>
+</tr><tr><td>&#39;protobuf-net Serialize&#39;</td><td>692.6 &mu;s</td><td>10.19 &mu;s</td><td>9.03 &mu;s</td><td>152.3438</td><td>136.7188</td><td>135.7422</td><td>738.05 KB</td>
+</tr><tr><td>&#39;protobuf-net Deserialize&#39;</td><td>894.1 &mu;s</td><td>12.53 &mu;s</td><td>11.72 &mu;s</td><td>86.9141</td><td>48.8281</td><td>-</td><td>713.89 KB</td>
+</tr></tbody></table>
+</body>
+</html>
